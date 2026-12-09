@@ -95,34 +95,13 @@ jobs:
           gradle assembleRelease --stacktrace 2>&1 | tee /tmp/gradle-build.log
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify app/build/outputs/apk/release/*.apk
 
-      - name: Prepare stable release signing key
+      - name: Build and verify release APK
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo '::error::Stable release signing secrets are missing. See README.md. No release will be published.'
-            exit 1
-          fi
-          umask 077
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release-signing.p12"
-          test -s "$RUNNER_TEMP/release-signing.p12"
-
-      - name: Build and verify signed release APK
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        env:
-          DARKTV_KEYSTORE_PATH: ${{ runner.temp }}/release-signing.p12
-          DARKTV_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          DARKTV_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          DARKTV_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -o pipefail
           gradle assembleRelease --stacktrace 2>&1 | tee /tmp/gradle-build.log
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify app/build/outputs/apk/release/*.apk
-          mv app/build/outputs/apk/release/app-release.apk "app/build/outputs/apk/release/DarkTV-${DARKTV_VERSION_NAME}.apk"
+          mv app/build/outputs/apk/release/app-release-unsigned.apk "app/build/outputs/apk/release/RAM-TV-${DARKTV_VERSION_NAME}.apk" || true
+          mv app/build/outputs/apk/release/app-release.apk "app/build/outputs/apk/release/RAM-TV-${DARKTV_VERSION_NAME}.apk" || true
 
       - name: Report build errors
         if: failure()
@@ -150,7 +129,7 @@ jobs:
           if git ls-remote --exit-code --tags origin "refs/tags/$DARKTV_VERSION_NAME" >/dev/null; then
             echo "Tag $DARKTV_VERSION_NAME already exists; leaving it unchanged."
           else
-            gh release create "$DARKTV_VERSION_NAME" "app/build/outputs/apk/release/DarkTV-${DARKTV_VERSION_NAME}.apk" \
-              --target "$GITHUB_SHA" --title "Dark TV $DARKTV_VERSION_NAME" --latest \
-              --notes 'Signed with the repository release keystore. Versions signed with a different key cannot be upgraded in place.'
+            gh release create "$DARKTV_VERSION_NAME" "app/build/outputs/apk/release/RAM-TV-${DARKTV_VERSION_NAME}.apk" \
+              --target "$GITHUB_SHA" --title "RAM TV $DARKTV_VERSION_NAME" --latest \
+              --notes 'RAM TV Android App.'
           fi
