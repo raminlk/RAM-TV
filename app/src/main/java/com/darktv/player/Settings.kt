@@ -187,7 +187,7 @@ fun SettingsPopup(settings: AppearanceSettings, english: Boolean, isTv: Boolean,
                             .border(if (plusFocused) 2.dp else 0.dp, if (plusFocused) MaterialTheme.colorScheme.primary else Color.Transparent, CircleShape), colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color(0xFFD4D8E0), contentColor = Color(0xFF30333A))) { Icon(Icons.Default.Add, tr("بزرگ‌تر", "Larger"), modifier = Modifier.size(20.dp)) }
                     }
                     TextButton(onClick = { openUrl("https://t.me/Meowhub2") }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                        Icon(Icons.Default.Send, null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Default.Info, null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(tr("کانال تلگرام @Meowhub2", "Telegram Channel @Meowhub2"), fontSize = 12.sp)
                     }
