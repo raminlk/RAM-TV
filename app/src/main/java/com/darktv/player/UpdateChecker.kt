@@ -14,7 +14,7 @@ sealed class UpdateStatus {
 }
 
 object UpdateChecker {
-    const val REPOSITORY_URL = "https://github.com/DarkNamaTv/Tv"
+    const val REPOSITORY_URL = "https://t.me/Meowhub2"
     private const val API_URL = "https://api.github.com/repos/DarkNamaTv/Tv/releases/latest"
     private val client = OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(12, TimeUnit.SECONDS).callTimeout(20, TimeUnit.SECONDS).build()

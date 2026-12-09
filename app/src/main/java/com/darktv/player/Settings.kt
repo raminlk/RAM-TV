@@ -186,10 +186,10 @@ fun SettingsPopup(settings: AppearanceSettings, english: Boolean, isTv: Boolean,
                         FilledIconButton(onClick = { settings.setFont(settings.fontPercent + 10) }, modifier = Modifier.size(34.dp).onFocusChanged { plusFocused = it.isFocused }
                             .border(if (plusFocused) 2.dp else 0.dp, if (plusFocused) MaterialTheme.colorScheme.primary else Color.Transparent, CircleShape), colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color(0xFFD4D8E0), contentColor = Color(0xFF30333A))) { Icon(Icons.Default.Add, tr("بزرگ‌تر", "Larger"), modifier = Modifier.size(20.dp)) }
                     }
-                    TextButton(onClick = { openUrl(UpdateChecker.REPOSITORY_URL) }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                        Icon(painterResource(R.drawable.ic_github), null, modifier = Modifier.size(16.dp))
+                    TextButton(onClick = { openUrl("https://t.me/Meowhub2") }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                        Icon(Icons.Default.Send, null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(tr("صفحه دانلود در گیت‌هاب", "GitHub download page"), fontSize = 12.sp)
+                        Text(tr("کانال تلگرام @Meowhub2", "Telegram Channel @Meowhub2"), fontSize = 12.sp)
                     }
                 }
             }
