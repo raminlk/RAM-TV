@@ -104,12 +104,12 @@ jobs:
           mv app/build/outputs/apk/release/app-release.apk "app/build/outputs/apk/release/RAM-TV-${DARKTV_VERSION_NAME}.apk" || true
 
       - name: Report build errors
-        if: failure()
+        if: always()
         run: |
           if [ -f /tmp/gradle-build.log ]; then
-            grep -E '(^e: |What went wrong|Execution failed|Could not |error:|FAILED)' /tmp/gradle-build.log | head -40 | while IFS= read -r line; do
-              echo "::error::$line"
-            done || true
+            cat /tmp/gradle-build.log
+          else
+            echo "No log found"
           fi
 
       - name: Upload signed release APK
